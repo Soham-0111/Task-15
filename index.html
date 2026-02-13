@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Settings</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background-color:#eef2f7;
+}
+.card{
+    border-radius:15px;
+}
+.profile-img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid #0d6efd;
+}
+.nav-pills .nav-link{
+    border-radius:10px;
+    margin-bottom:6px;
+    text-align:left;
+}
+.nav-pills .nav-link.active{
+    background:#0d6efd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container py-5">
+<div class="row">
+
+<!-- Sidebar -->
+<div class="col-lg-4 col-md-5 mb-4">
+<div class="card shadow-sm p-4 text-center">
+
+<img src="https://via.placeholder.com/120"
+     id="preview"
+     class="profile-img mb-3">
+
+<h5>John Doe</h5>
+<p class="text-muted mb-3">john@example.com</p>
+
+<input type="file" class="form-control mb-3" id="upload">
+
+<hr>
+
+<ul class="nav nav-pills flex-column">
+
+<li class="nav-item">
+<button class="nav-link active w-100"
+data-bs-toggle="pill"
+data-bs-target="#profile">
+Profile Info
+</button>
+</li>
+
+<li class="nav-item">
+<button class="nav-link w-100"
+data-bs-toggle="pill"
+data-bs-target="#account">
+Account Settings
+</button>
+</li>
+
+<li class="nav-item">
+<button class="nav-link w-100"
+data-bs-toggle="pill"
+data-bs-target="#password">
+Change Password
+</button>
+</li>
+
+<li class="nav-item">
+<button class="nav-link w-100"
+data-bs-toggle="pill"
+data-bs-target="#notify">
+Notifications
+</button>
+</li>
+
+</ul>
+
+</div>
+</div>
+
+<!-- Content -->
+<div class="col-lg-8 col-md-7">
+<div class="card shadow-sm p-4">
+
+<div class="tab-content">
+
+<!-- Profile -->
+<div class="tab-pane fade show active" id="profile">
+<h4 class="mb-4">Profile Information</h4>
+
+<form class="needs-validation" novalidate>
+<div class="row">
+<div class="col-md-6 mb-3">
+<label class="form-label">First Name</label>
+<input type="text" class="form-control" required>
+<div class="invalid-feedback">Enter first name</div>
+</div>
+
+<div class="col-md-6 mb-3">
+<label class="form-label">Last Name</label>
+<input type="text" class="form-control" required>
+<div class="invalid-feedback">Enter last name</div>
+</div>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Email</label>
+<input type="email" class="form-control" required>
+<div class="invalid-feedback">Enter valid email</div>
+</div>
+
+<button class="btn btn-primary">Save Changes</button>
+</form>
+</div>
+
+<!-- Account -->
+<div class="tab-pane fade" id="account">
+<h4 class="mb-4">Account Settings</h4>
+
+<form>
+<div class="mb-3">
+<label class="form-label">Username</label>
+<input type="text" class="form-control">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Language</label>
+<select class="form-select">
+<option>English</option>
+<option>Hindi</option>
+</select>
+</div>
+
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" checked>
+<label class="form-check-label">
+Enable Two Factor Authentication
+</label>
+</div>
+
+<button class="btn btn-primary">Update</button>
+</form>
+</div>
+
+<!-- Password -->
+<div class="tab-pane fade" id="password">
+<h4 class="mb-4">Change Password</h4>
+
+<form>
+<div class="mb-3">
+<label class="form-label">Current Password</label>
+<input type="password" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">New Password</label>
+<input type="password" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Confirm Password</label>
+<input type="password" class="form-control" required>
+</div>
+
+<button class="btn btn-danger">Change Password</button>
+</form>
+</div>
+
+<!-- Notifications -->
+<div class="tab-pane fade" id="notify">
+<h4 class="mb-4">Notification Preferences</h4>
+
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" checked>
+<label class="form-check-label">Email Notifications</label>
+</div>
+
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">SMS Notifications</label>
+</div>
+
+<div class="form-check form-switch mb-3">
+<input class="form-check-input" type="checkbox" checked>
+<label class="form-check-label">Push Notifications</label>
+</div>
+
+<button class="btn btn-primary">Save Preferences</button>
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Image Preview
+document.getElementById("upload").addEventListener("change", function(e){
+const reader = new FileReader();
+reader.onload = function(){
+document.getElementById("preview").src = reader.result;
+}
+reader.readAsDataURL(e.target.files[0]);
+});
+
+// Form Validation
+(() => {
+'use strict'
+const forms = document.querySelectorAll('.needs-validation')
+Array.from(forms).forEach(form => {
+form.addEventListener('submit', event => {
+if (!form.checkValidity()) {
+event.preventDefault()
+event.stopPropagation()
+}
+form.classList.add('was-validated')
+}, false)
+})
+})();
+</script>
+
+</body>
+</html>
